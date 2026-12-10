@@ -316,6 +316,10 @@
   .haskama-list li:last-child{border-bottom:none;}
   .haskama-list li::before{content:'';position:absolute;left:4px;top:18px;width:7px;height:7px;border-radius:50%;background:var(--gold);}
 
+  .pasuk-he{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:500;color:var(--navy);line-height:1.35;margin-bottom:18px;}
+  @media (max-width:980px){ .pasuk-he{font-size:38px;} }
+  @media (max-width:640px){ .pasuk-he{font-size:30px;} }
+
   /* ---------- Responsive ---------- */
   @media (max-width:1080px){
     .feature-grid{grid-template-columns:repeat(3,1fr);gap:20px;}
@@ -408,8 +412,8 @@
   </section>
 
   <section class="section reveal" id="about" style="padding-top:20px;">
-    <div class="pasuk" style="max-width:640px;margin:0 auto 50px;text-align:center;">
-      <p dir="rtl" lang="he" style="font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--navy);line-height:1.7;margin-bottom:14px;">לֹא־טוֹב הֱיוֹת הָאָדָם לְבַדּוֹ; אֶעֱשֶׂה־לּוֹ עֵזֶר כְּנֶגְדּוֹ</p>
+    <div class="pasuk" style="max-width:1000px;margin:0 auto 50px;text-align:center;">
+      <p dir="rtl" lang="he" class="pasuk-he">לֹא־טוֹב הֱיוֹת הָאָדָם לְבַדּוֹ; אֶעֱשֶׂה־לּוֹ עֵזֶר כְּנֶגְדּוֹ</p>
       <p style="font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);margin-bottom:8px;">&ldquo;It is not good for man to be alone; I will make a fitting partner for him.&rdquo;</p>
       <p style="font-size:12px;letter-spacing:.1em;color:var(--gold);">&mdash; בראשית ב:י״ח</p>
     </div>
