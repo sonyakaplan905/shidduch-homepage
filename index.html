@@ -104,6 +104,19 @@
   .btn-primary:hover{background:var(--navy-soft);transform:translateY(-1px);}
   .hero-art img{max-width:420px;margin:0 auto;}
 
+  /* ---------- How it works ---------- */
+  .steps-band{background:var(--navy);padding:56px 32px;}
+  .steps-band h3{font-family:'Inter',sans-serif;text-align:center;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;margin-bottom:34px;}
+  .steps-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0;}
+  .step{padding:0 26px;border-left:1px solid rgba(255,255,255,.15);text-align:center;}
+  .step:first-child{border-left:none;}
+  .step .n{width:52px;height:52px;margin:0 auto 16px;border:1.5px solid var(--gold-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--gold-soft);line-height:1;}
+  .step p{font-size:14.5px;color:#fff;opacity:.9;line-height:1.6;}
+  @media (max-width:760px){
+    .steps-grid{grid-template-columns:1fr;gap:28px;}
+    .step{border-left:none;}
+  }
+
   /* ---------- Stats band ---------- */
   .stats-band{background:var(--navy);padding:56px 32px;}
   .stats-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;}
@@ -157,7 +170,8 @@
   .directory-list li:last-child{border-bottom:none;}
   .dir-subhead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:22px 0 4px;}
   .dir-subhead:first-child{margin-top:0;}
-  .directory-card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .directory-card-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  @media (max-width:1180px){ .directory-card-grid{grid-template-columns:repeat(3,1fr);} }
   .directory-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 22px;cursor:pointer;transition:.2s;}
   .directory-card:hover{border-color:var(--gold-soft);transform:translateY(-2px);}
   .directory-card h3{font-size:15.5px;font-weight:700;color:var(--navy);margin-bottom:8px;}
@@ -165,6 +179,7 @@
   .directory-card .link{font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--gold);}
   .directory-card .link::after{content:' \2192';}
   @media (max-width:900px){ .directory-card-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .directory-card-grid{grid-template-columns:1fr;} }
   @media (max-width:520px){ .directory-card-grid{grid-template-columns:1fr;} }
   .shad-name-btn{background:none;border:none;padding:0;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;color:var(--navy);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold-soft);}
   .shad-name-btn:hover{color:var(--gold);}
@@ -187,27 +202,37 @@
   .faq-a p{padding:0 4px 22px;color:var(--muted);font-size:14.5px;max-width:680px;}
 
   /* ---------- Footer ---------- */
-  footer{background:var(--navy);color:#fff;padding:56px 32px 40px;text-align:center;}
+  footer{background:var(--navy);color:#fff;padding:56px 32px 40px;text-align:left;}
   .foot-inner{max-width:1240px;margin:0 auto;}
-  .foot-top{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-bottom:48px;}
+  .foot-top{display:grid;grid-template-columns:repeat(3,minmax(0,170px)) 1fr;gap:40px;align-items:start;margin-bottom:8px;}
+  .foot-progress{justify-self:end;width:100%;max-width:340px;border:1px solid rgba(255,255,255,.25);border-radius:0;padding:18px 20px;}
+  .foot-progress h4{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;margin-bottom:14px;}
+  .fp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .fp-item{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);}
+  .fp-item:nth-child(-n+2){border-top:none;padding-top:0;}
+  .fp-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;line-height:1.1;}
+  .fp-label{font-size:11px;font-weight:300;color:#F1EADC;opacity:.8;letter-spacing:.03em;}
+  .fp-note{font-size:10.5px;font-weight:300;color:#F1EADC;opacity:.55;margin-top:10px;}
   .foot-col h4{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;margin-bottom:16px;color:#fff;letter-spacing:.05em;}
   .foot-col ul{list-style:none;padding:0;}
   .foot-col li{margin-bottom:8px;}
   .foot-col a{color:#F1EADC;font-size:14px;font-weight:300;text-decoration:none;transition:.2s;}
   .foot-col a:hover{color:var(--gold-soft);}
-  .foot-divider{border-top:1px solid rgba(255,255,255,.2);margin:40px 0;padding-top:40px;}
+  .foot-divider{border-top:1px solid rgba(255,255,255,.2);margin:36px 0 0;padding-top:24px;}
   .foot-memorial{text-align:center;padding:20px 0;}
   .foot-memory{max-width:600px;margin:0 auto;}
   .foot-memory h5{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;margin-bottom:16px;color:#fff;letter-spacing:.05em;}
   .foot-memory p{font-size:14px;font-weight:300;color:#F1EADC;line-height:1.6;}
   .foot-memory p[lang="he"]{font-size:11px;font-family:'Cormorant Garamond',serif;font-weight:300;opacity:.8;}
-  .foot-credit{text-align:center;font-size:12px;font-weight:300;color:#F1EADC;margin-top:32px;opacity:.7;}
+  .foot-credit{text-align:left;font-size:12px;font-weight:300;color:#F1EADC;margin-top:0;opacity:.7;}
   @media (max-width:900px){
-    .foot-top{grid-template-columns:repeat(2,1fr);gap:32px;}
+    .foot-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+    .foot-progress{grid-column:1/-1;justify-self:start;}
   }
   @media (max-width:600px){
     footer{padding:40px 20px 30px;}
-    .foot-top{grid-template-columns:1fr;gap:24px;}
+    .foot-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
+    .foot-progress{max-width:none;}
     .foot-col h4{font-size:15px;}
     .foot-col a{font-size:13px;}
   }
@@ -341,27 +366,28 @@
     <div class="reveal">
       <div class="eyebrow">For the Community, By the Community</div>
       <h2>One <em>community</em>, working <em>together</em><br>for every single among us.</h2>
-      <p class="lede">The Ohr Yosef Shidduch Network is an initiative of Nshei Ohr Yosef, led by a committee of women with experience in shidduchim, working to make sure all singles are seen. We maintain a private registry on their behalf, and offer resources, Torah guidance, and support for parents navigating this process for the first time.</p>
-      <a class="btn btn-primary" href="/register">Register a Profile</a>
+      <p class="lede">The Ohr Yosef Shidduch Network is an initiative of Nshei Kollel Ohr Yosef, led by a committee of women with experience in shidduchim, working to make sure all singles are seen. We maintain a private registry on their behalf, and offer resources, Torah guidance, and support for parents navigating this process for the first time.</p>
+      <a class="btn btn-primary" href="/register">Register Your Son or Daughter</a>
     </div>
     <div class="hero-art reveal">
       <img src="assets/OYSN White Logo.png" alt="The Ohr Yosef Shidduch Network">
     </div>
   </section>
 
-  <section class="stats-band reveal">
-    <div class="stats-grid">
-      <div class="stat">
-        <div class="num" data-target="5">0</div>
-        <div class="label">First Dates</div>
+  <section class="steps-band reveal">
+    <h3>How It Works</h3>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="n">1</div>
+        <p>Fill out a registration form for your son, your daughter, or yourself.</p>
       </div>
-      <div class="stat">
-        <div class="num" data-target="4">0</div>
-        <div class="label">Third Dates</div>
+      <div class="step">
+        <div class="n">2</div>
+        <p>A confirmation email with your individual private link will be sent to you, so you can update your profile at any time.</p>
       </div>
-      <div class="stat">
-        <div class="num" data-target="0">0</div>
-        <div class="label">Engaged Couples</div>
+      <div class="step">
+        <div class="n">3</div>
+        <p>Our committee reviews every profile at our monthly meeting, and a quarterly email keeps you updated on our progress.</p>
       </div>
     </div>
   </section>
@@ -375,9 +401,10 @@
     <div class="section-head" style="max-width:760px;">
       <div class="eyebrow">Our Story</div>
       <h2>Why We Started This</h2>
-      <p style="line-height:1.8;">The Ohr Yosef Shidduch Network was born from a simple idea: every single deserves the opportunity to be known, included, and supported.</p>
+      <p style="line-height:1.8;">The Ohr Yosef Shidduch Network is an initiative led by a committee of selected women with experience in shidduchim, working to make sure all singles are seen. We maintain a private registry on their behalf, and offer resources, Torah guidance, and support for parents navigating this process for the first time.</p>
+      <p style="line-height:1.8;margin-top:16px;">The Ohr Yosef Shidduch Network was born from a simple idea: every single boy or girl deserves the opportunity to be known, included, and supported.</p>
       <p style="line-height:1.8;margin-top:16px;">It also grew from a common experience among parents in our community &mdash; not always knowing the nuances of how to navigate this process, from proper etiquette to the privacy involved, and not always knowing where to turn.</p>
-      <p style="line-height:1.8;margin-top:16px;">After recognizing this need within the Thornhill community, the Network provides practical resources, Torah guidance, and a community registry for all singles &mdash; helping support families, assist shadchanim, and create more opportunities for meaningful connections.</p>
+      <p style="line-height:1.8;margin-top:16px;">After recognizing this need within the Thornhill community, the Shidduch Network provides practical resources, Torah guidance, and a community registry for all singles (boys and girls) &mdash; helping support families, assist shadchanim and create more opportunities for meaningful connections.</p>
     </div>
   </section>
 
@@ -424,7 +451,7 @@
   <section class="section" id="resources">
     <div class="section-head reveal">
       <div class="eyebrow">How We Help</div>
-      <h2>Practical, hands-on resources</h2>
+      <h2>Practical, Hands-On Resources</h2>
       <p>Real support for singles and families at every stage.</p>
     </div>
     <div class="resource-grid">
@@ -517,7 +544,7 @@
       </div>
     </div>
 
-    <div class="reveal" style="max-width:1000px;margin:60px auto 0;border-top:1px solid var(--line);padding-top:50px;">
+    <div class="reveal" style="max-width:1240px;margin:60px auto 0;border-top:1px solid var(--line);padding-top:50px;">
       <h3 style="text-align:center;font-size:22px;color:var(--navy);margin-bottom:30px;">Shadchanim &amp; Dating Coaches Directory</h3>
 
       <div class="directory-card-grid">
@@ -597,7 +624,7 @@
   <section class="section" id="faq">
     <div class="section-head reveal">
       <div class="eyebrow">Questions</div>
-      <h2>Frequently asked questions</h2>
+      <h2>Frequently Asked Questions</h2>
     </div>
     <div class="faq-list reveal">
       <div class="faq-item">
@@ -605,16 +632,20 @@
         <div class="faq-a"><p>Complete the online form with your background and preferences &mdash; any additional information you'd like to share should go in your bio. Your profile is added to the database right away; our team may follow up for verification or clarity based on what's submitted. You'll receive an automatic email confirming your form was received &mdash; please don't submit more than once.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Can I register if I don't live in Thornhill?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Absolutely. While our focus is on the Thornhill community, singles from outside the area are welcome to register as well.</p></div>
+        <button class="faq-q">Who should register?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Families of Kollel Ohr Yosef and the Thornhill community with a son or daughter in shidduchim, and singles from our community. If you're not sure, just reach out.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q">Is my information kept confidential?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Yes. Profiles are shared only with vetted shadchanim under rabbinical guidance, and only for the purpose of suggesting appropriate matches.</p></div>
+        <button class="faq-q">Why should I register?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Every single in our kehilla should be known. If you're a member of Kollel Ohr Yosef or the Thornhill community and you have a son or daughter in shidduchim, or you're in shidduchim yourself, please register once. Our committee meets every month to go through every profile and work on suggestions.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is my information kept private?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Absolutely, yes. All committee members have signed a non-disclosure agreement and are continuously reminded about confidentiality. Every meeting is attended by vetted community members under rabbinic guidance, and profiles are only shared for the purpose of suggesting appropriate matches.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">Is there a cost to register or use your resources?<span class="plus">+</span></button>
-        <div class="faq-a"><p>Registration and our classes and coaching are offered as a community resource, free of charge. Should you wish to make a payment, please use our donation link below.</p></div>
+        <div class="faq-a"><p>Registration, our classes, and coaching are offered completely free of charge as a community resource. Should you wish to make a payment, please feel free to make a donation to Kollel Ohr Yosef.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q">How do I sign up for resume help or coaching?<span class="plus">+</span></button>
@@ -626,8 +657,8 @@
       <div class="faq-item">
         <button class="faq-q">I'm a shadchan &mdash; how do I get access to profiles or join the directory?<span class="plus">+</span></button>
         <div class="faq-a">
-          <p>Email us directly and we'll be in touch about our access process, and about adding you to our shadchanim directory.</p>
-          <a href="#" onclick="window.location.href='mailto:ohryosefshidduchnetwork@gmail.com?subject=' + encodeURIComponent('I\'d like to be added as a shadchan');return false;" class="btn btn-primary" style="margin-top:10px;display:inline-block;padding:12px 24px;font-size:12px;">I'd like to be added as a shadchan</a>
+          <p>Currently, our directory is held in the utmost confidence and is not shared directly with shadchanim. However, if you would like to be involved in our meetings or have a specific question, please click the link below to contact us directly, and we will be in touch with you.</p>
+          <a href="#" onclick="document.getElementById('ci-topic').value='Becoming a shadchan';document.getElementById('contactModal').classList.add('open');return false;" class="btn btn-primary" style="margin-top:10px;display:inline-block;padding:12px 24px;font-size:12px;">Contact Us</a>
         </div>
       </div>
       <div class="faq-item">
@@ -640,7 +671,7 @@
   <footer>
     <div class="foot-inner">
       <div class="foot-top">
-        <div class="foot-col" style="text-align:center;">
+        <div class="foot-col">
           <h4>Explore</h4>
           <ul>
             <li><a href="#home">Home</a></li>
@@ -648,7 +679,7 @@
             <li><a href="#resources">Resources</a></li>
           </ul>
         </div>
-        <div class="foot-col" style="text-align:center;">
+        <div class="foot-col">
           <h4>Learn</h4>
           <ul>
             <li><a href="#" onclick="openHaskama();return false;">Haskama</a></li>
@@ -656,7 +687,7 @@
             <li><a href="#" onclick="document.getElementById('contactModal').classList.add('open');return false;">Contact</a></li>
           </ul>
         </div>
-        <div class="foot-col" style="text-align:center;">
+        <div class="foot-col">
           <h4>Get Involved</h4>
           <ul>
             <li><a href="/register">Register a Profile</a></li>
@@ -665,13 +696,22 @@
             <li><a href="#" onclick="openVolunteer();return false;">Become a Volunteer</a></li>
           </ul>
         </div>
+        <div class="foot-progress">
+          <h4>Our Progress So Far</h4>
+          <div class="fp-grid">
+            <div class="fp-item"><div class="fp-num">5</div><div class="fp-label">First Dates</div></div>
+            <div class="fp-item"><div class="fp-num">4</div><div class="fp-label">Third Dates</div></div>
+            <div class="fp-item"><div class="fp-num">9</div><div class="fp-label">Singles Presented</div></div>
+            <div class="fp-item"><div class="fp-num">9</div><div class="fp-label">Suggestions Made</div></div>
+          </div>
+        </div>
       </div>
 
       <div class="foot-divider"></div>
 
       <div class="foot-credit">
         <p>The Ohr Yosef Shidduch Network &nbsp;|&nbsp; A Community Initiative Supporting Shidduchim</p>
-        <p style="margin-top:12px;" dir="rtl" lang="he">לזכר נשמות דניאל בן מאיר ז״ל ורייזל ביילא בת יצחק ז״ל</p>
+        <p style="margin-top:10px;"><span dir="rtl" lang="he">לעילוי נשמות דניאל בן מאיר ז״ל &middot; רייזל ביילא בת יצחק ז״ל</span></p>
         <p style="margin-top:8px;">© SKC 2026</p>
       </div>
     </div>
@@ -901,9 +941,7 @@
   suggestModal.addEventListener('click', (e) => { if (e.target === suggestModal) suggestModal.classList.remove('open'); });
   teacherRequestModal.addEventListener('click', (e) => { if (e.target === teacherRequestModal) teacherRequestModal.classList.remove('open'); });
 
-  // ---- Direct form submission (no email app popup) ----
-  // Paste your Apps Script Web App URL below once deployed (see deployment notes).
-  // Until it's set, forms fall back to opening the email app so nothing breaks.
+  // ---- Form submission ----
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzufYQGabxTXWQsHyjxG4RLmuXUZg6xdg2zcI-IHYOAYck5zieBrA_7N3KJj8BEBWgN/exec';
 
   async function submitToBackend(type, data){
