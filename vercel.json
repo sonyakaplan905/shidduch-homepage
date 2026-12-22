@@ -1,5 +1,13 @@
 {
   "rewrites": [
     { "source": "/register", "destination": "https://shidduch-form.vercel.app/" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet, noimageindex" }
+      ]
+    }
   ]
 }
