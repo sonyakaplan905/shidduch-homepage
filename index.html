@@ -358,7 +358,55 @@
     .midquote{padding:56px 20px;}
     .midquote p{font-size:22px;}
   }
+  /* ---------- Movement ---------- */
+  /* Only runs when html has .anim (set below, never for people who ask for reduced motion) */
+  .logo-live{position:relative;width:100%;max-width:350px;margin:0 auto;}
+  .hero-art .logo-small{width:250px;max-width:250px;margin:0 auto;}
+  .nav-cta,.nav-cta:hover{color:#fff;}
+  .nav-cta:hover{background:#5F4B4B;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px);}}
+  @keyframes wordUp{from{opacity:0;transform:translateY(.55em);}}
+  @keyframes underline{from{background-size:0 3px;}}
+  @keyframes drawIcon{from{stroke-dasharray:1;stroke-dashoffset:1;}to{stroke-dasharray:1;stroke-dashoffset:0;}}
+  @keyframes redrawIcon{from{stroke-dasharray:1;stroke-dashoffset:1;}to{stroke-dasharray:1;stroke-dashoffset:0;}}
+  @keyframes lightWord{from{color:var(--line);}}
+  @keyframes lightStep{to{background:var(--gold-soft);color:var(--navy);}}
+  @keyframes lineAcross{from{transform:scaleX(0);}}
+  @keyframes travel{0%{left:16.67%;opacity:0;}6%,94%{opacity:1;}100%{left:83.33%;opacity:0;}}
+
+  .hero h2 em{background:linear-gradient(var(--gold-soft),var(--gold-soft)) 0 96%/100% 3px no-repeat;}
+  .steps-grid{position:relative;}
+  .step .n{position:relative;z-index:2;background:var(--navy);}
+  @media (min-width:761px){
+    .step{border-left:none;}
+    .steps-grid::before{content:'';position:absolute;top:25px;left:16.67%;right:16.67%;height:1.5px;background:var(--gold-soft);opacity:.5;transform-origin:left;}
+    .anim .steps-band.in .steps-grid::before{animation:lineAcross 2.4s .3s ease-in-out backwards;}
+    .anim .steps-band.in .steps-grid::after{content:'';position:absolute;z-index:1;top:21px;margin-left:-4px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px rgba(220,207,207,.8);opacity:0;animation:travel 7s 3.2s ease-in-out infinite;}
+  }
+  .anim .steps-band.in .n{animation:lightStep .6s ease forwards;}
+  .anim .steps-band.in .step:nth-child(1) .n{animation-delay:.3s;}
+  .anim .steps-band.in .step:nth-child(2) .n{animation-delay:1.4s;}
+  .anim .steps-band.in .step:nth-child(3) .n{animation-delay:2.5s;}
+
+  .anim .reveal.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;}
+  .anim .hero .reveal,.anim .hero .reveal.in{opacity:1;transform:none;animation:none;}
+  .anim .hero h2 .w{display:inline-block;animation:wordUp .8s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--i)*.09s) backwards;}
+  .anim .hero h2 em{animation:underline .9s 1.3s ease-out backwards;}
+  .anim .hero .eyebrow{animation:rise .7s backwards;}
+  .anim .hero .lede{animation:rise .8s .9s backwards;}
+  .anim .hero .btn{animation:rise .8s 1.1s backwards;}
+  .anim .logo-small{animation:rise 1s .3s backwards;}
+
+  .anim .feature-card.reveal.in:hover,.anim .directory-card.reveal.in:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 14px 28px -16px rgba(55,53,62,.45);}
+  .anim .in .feature-icon *{animation:drawIcon 1.3s calc(var(--d,0s) + .3s) ease-in-out backwards;}
+  .anim .feature-card:hover .feature-icon *,.anim .directory-card:hover .feature-icon *{animation:redrawIcon .8s ease-in-out;}
+  .link::after{display:inline-block;transition:transform .25s ease;white-space:pre;}
+  .feature-card:hover .link::after,.directory-card:hover .link::after{transform:translateX(5px);}
+  .anim .lit.in .w{animation:lightWord 1s calc(.3s + var(--i)*var(--gap)) ease backwards;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.reveal{opacity:1;transform:none;transition:none;}}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 </head>
 <body>
 
@@ -390,7 +438,7 @@
       <a class="btn btn-primary" href="/register">Register Your Son or Daughter</a>
     </div>
     <div class="hero-art reveal">
-      <img src="assets/OYSN White Logo.png" alt="The Ohr Yosef Shidduch Network">
+      <img class="logo-small" src="assets/logo-compact.png" alt="The Ohr Yosef Shidduch Network">
     </div>
   </section>
 
@@ -412,13 +460,13 @@
     </div>
   </section>
 
-  <section class="section reveal" id="about" style="padding-top:20px;">
-    <div class="pasuk" style="max-width:1000px;margin:0 auto 50px;text-align:center;">
+  <section class="section" id="about" style="padding-top:20px;">
+    <div class="pasuk reveal lit" style="max-width:1000px;margin:0 auto 50px;text-align:center;">
       <p dir="rtl" lang="he" class="pasuk-he">לֹא־טוֹב הֱיוֹת הָאָדָם לְבַדּוֹ; אֶעֱשֶׂה־לּוֹ עֵזֶר כְּנֶגְדּוֹ</p>
       <p style="font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--muted);margin-bottom:8px;">&ldquo;It is not good for man to be alone; I will make a fitting partner for him.&rdquo;</p>
       <p style="font-size:12px;letter-spacing:.1em;color:var(--gold);">&mdash; בראשית ב:י״ח</p>
     </div>
-    <div class="section-head" style="max-width:760px;">
+    <div class="section-head reveal" style="max-width:760px;">
       <div class="eyebrow">Our Story</div>
       <h2>Why We Started This</h2>
       <p style="line-height:1.8;">The Ohr Yosef Shidduch Network is an initiative led by a committee of selected women with experience in shidduchim, working to make sure all singles are seen. We maintain a private registry on their behalf, and offer resources, Torah guidance, and support for parents navigating this process for the first time.</p>
@@ -463,7 +511,7 @@
     </div>
   </section>
 
-  <section class="midquote reveal">
+  <section class="midquote reveal lit">
     <p>Every profile we help complete, and every introduction handled thoughtfully, is a small act of chesed &mdash; done quietly, with real people's futures in mind.</p>
     <div class="attr">THE OHR YOSEF SHIDDUCH NETWORK</div>
   </section>
@@ -568,31 +616,31 @@
       <h3 style="text-align:center;font-size:22px;color:var(--navy);margin-bottom:30px;">Shadchanim &amp; Dating Coaches Directory</h3>
 
       <div class="directory-card-grid">
-        <div class="directory-card" onclick="openDirectoryModal('Toronto &amp; Thornhill Shadchanim','dirContent-toronto')">
+        <div class="directory-card reveal" onclick="openDirectoryModal('Toronto &amp; Thornhill Shadchanim','dirContent-toronto')">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
           <h3>Toronto &amp; Thornhill Shadchanim</h3>
           <p>Tap to view the full list &amp; contact details.</p>
           <span class="link">View directory</span>
         </div>
-        <div class="directory-card" onclick="openDirectoryModal('Out-of-Town Shadchanim','dirContent-outoftown')">
+        <div class="directory-card reveal" onclick="openDirectoryModal('Out-of-Town Shadchanim','dirContent-outoftown')">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg>
           <h3>Out-of-Town Shadchanim</h3>
           <p>Shadchanim based outside Toronto who work with our community.</p>
           <span class="link">View directory</span>
         </div>
-        <div class="directory-card" onclick="openDirectoryModal('Dating Coaches','dirContent-coaches')">
+        <div class="directory-card reveal" onclick="openDirectoryModal('Dating Coaches','dirContent-coaches')">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
           <h3>Dating Coaches</h3>
           <p>Coaches who work one-on-one with singles throughout the process.</p>
           <span class="link">View directory</span>
         </div>
-        <div class="directory-card" onclick="openDirectoryModal('Specialty Shadchanim','dirContent-specialty')">
+        <div class="directory-card reveal" onclick="openDirectoryModal('Specialty Shadchanim','dirContent-specialty')">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4l-6.3 4.4L8 13.6l-6-4.4h7.6z"/></svg>
           <h3>Specialty Shadchanim</h3>
           <p>Older singles, second marriages, professionals, and more.</p>
           <span class="link">View directory</span>
         </div>
-        <div class="directory-card" onclick="document.getElementById('teacherRequestModal').classList.add('open');">
+        <div class="directory-card reveal" onclick="document.getElementById('teacherRequestModal').classList.add('open');">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="8" cy="7" r="2.5"/>
             <path d="M8 10.5c-2.5 0-4.5 2-4.5 4.5v2h9v-2c0-2.5-2-4.5-4.5-4.5z"/>
@@ -646,42 +694,42 @@
       <div class="eyebrow">Questions</div>
       <h2>Frequently Asked Questions</h2>
     </div>
-    <div class="faq-list reveal">
-      <div class="faq-item">
+    <div class="faq-list">
+      <div class="faq-item reveal">
         <button class="faq-q">How does registering a profile work?<span class="plus">+</span></button>
         <div class="faq-a"><p>Complete the online form with your background and preferences &mdash; any additional information you'd like to share should go in your bio. Your profile is added to the database right away; our team may follow up for verification or clarity based on what's submitted. You'll receive an automatic email confirming your form was received &mdash; please don't submit more than once.</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">Who should register?<span class="plus">+</span></button>
         <div class="faq-a"><p>Families of Kollel Ohr Yosef and the Thornhill community with a son or daughter in shidduchim, and singles from our community. If you're not sure, just reach out.</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">Why should I register?<span class="plus">+</span></button>
         <div class="faq-a"><p>Every single in our kehilla should be known. If you're a member of Kollel Ohr Yosef or the Thornhill community and you have a son or daughter in shidduchim, or you're in shidduchim yourself, please register once. Our committee meets every month to go through every profile and work on suggestions.</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">Is my information kept private?<span class="plus">+</span></button>
         <div class="faq-a"><p>Absolutely, yes. All committee members have signed a non-disclosure agreement and are continuously reminded about confidentiality. Every meeting is attended by vetted community members under rabbinic guidance, and profiles are only shared for the purpose of suggesting appropriate matches.</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">Is there a cost to register or use your resources?<span class="plus">+</span></button>
         <div class="faq-a"><p>Registration, our classes, and coaching are offered completely free of charge as a community resource. Should you wish to make a payment, please feel free to make a donation to Kollel Ohr Yosef.</p></div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">How do I sign up for resume help or coaching?<span class="plus">+</span></button>
         <div class="faq-a">
           <p>Reach out by email and let us know what you're looking for &mdash; resume review, coaching, or a class &mdash; and we'll follow up to schedule a time.</p>
           <p style="margin-top:10px;font-size:13px;color:var(--muted);">Resume review is offered <span dir="rtl" lang="he" style="font-family:'Cormorant Garamond',serif;">לזכר נשמת רפאל בן נוריאל ז״ל</span> &mdash; in memory of Rafael ben Nuriel z"l.</p>
         </div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">I'm a shadchan &mdash; how do I get access to profiles or join the directory?<span class="plus">+</span></button>
         <div class="faq-a">
           <p>Currently, our directory is held in the utmost confidence and is not shared directly with shadchanim. However, if you would like to be involved in our meetings or have a specific question, please click the link below to contact us directly, and we will be in touch with you.</p>
           <a href="#" onclick="document.getElementById('ci-topic').value='Becoming a shadchan';document.getElementById('contactModal').classList.add('open');return false;" class="btn btn-primary" style="margin-top:10px;display:inline-block;padding:12px 24px;font-size:12px;">Contact Us</a>
         </div>
       </div>
-      <div class="faq-item">
+      <div class="faq-item reveal">
         <button class="faq-q">Where can I go on a date in Toronto?<span class="plus">+</span></button>
         <div class="faq-a"><p><a href="https://notanotherlounge.com/locations/?generalarea=toronto" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">Not Another Lounge</a> and <a href="https://shidduchshuk.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">ShidduchShuk</a> are great places to browse date spot ideas around Toronto &mdash; restaurants, lounges, and casual date locations, filterable by type and price. For minyan times while you're planning around a date, <a href="https://thornhillkollel.com/zemanim/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">Thornhill Kollel</a> and <a href="https://www.bayt.ca/calendar" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">BAYT's website</a> keep up-to-date schedules. For all other Toronto-related dating info, <a href="https://www.tsinitiative.org/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600;">the Toronto Shidduch Initiative</a> is a great place to check directly.</p></div>
       </div>
@@ -1046,7 +1094,7 @@
   navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
   window.addEventListener('scroll', () => {
-    let current = '';
+    let current = 'home';
     document.querySelectorAll('section[id]').forEach(sec => {
       if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
     });
@@ -1054,6 +1102,43 @@
       a.classList.toggle('active', a.getAttribute('href') === '#' + current);
     });
   });
+
+  // ---- Movement: split words, stagger cards, draw icons ----
+  function splitWords(root){
+    let i = 0;
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(node => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part.trim()) { frag.append(part); return; }
+        const w = document.createElement('span');
+        w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = part;
+        frag.append(w);
+      });
+      node.replaceWith(frag);
+    });
+  }
+  if (document.documentElement.classList.contains('anim')) {
+    splitWords(document.querySelector('.hero h2'));
+    const pasuk = document.querySelector('.pasuk-he'), quote = document.querySelector('.midquote p');
+    pasuk.style.setProperty('--gap', '.24s'); quote.style.setProperty('--gap', '.07s');
+    splitWords(pasuk); splitWords(quote);
+    document.querySelectorAll('.feature-grid,.directory-card-grid,.resource-grid').forEach(g =>
+      [...g.children].forEach((c, i) => c.style.setProperty('--d', i * .11 + 's')));
+    document.querySelectorAll('.feature-icon *').forEach(p => p.setAttribute('pathLength', '1'));
+    const counts = new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      o.unobserve(e.target);
+      const end = +e.target.textContent, t0 = performance.now();
+      (function tick(now){
+        const p = Math.min(Math.max(now - t0, 0) / 1300, 1);
+        e.target.textContent = Math.round(end * (1 - (1 - p) ** 3));
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }), {threshold: .6});
+    document.querySelectorAll('.fp-num').forEach(n => counts.observe(n));
+  }
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
